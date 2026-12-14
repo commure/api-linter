@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {} # Allow manual triggering
 jobs:
   inspect:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     container: golang:1.14
     steps:
       - uses: actions/checkout@v2
@@ -19,7 +19,7 @@ jobs:
       version: ${{ steps.release_tool.outputs.version }}
       release_notes: ${{ steps.release_tool.outputs.release_notes }}
   release:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     needs: inspect
     if: ${{ needs.inspect.outputs.version }}
     steps:
@@ -37,7 +37,7 @@ jobs:
     outputs:
       upload_url: ${{ steps.create_release.outputs.upload_url }}
   build:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     needs:
       - inspect
       - release

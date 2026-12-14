@@ -6,13 +6,13 @@ on:
       - main
 jobs:
   unit-tests:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     container: golang:1.14
     steps:
       - uses: actions/checkout@v2
       - run: go test -p 1 ./...
   lint:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     container: golang:1.14
     steps:
       - uses: actions/checkout@v2
@@ -21,7 +21,7 @@ jobs:
       - name: Run golangci-lint
         run: golangci-lint run ./...
   quality-checker:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     container: golang:1.14-alpine
     steps:
       - uses: actions/checkout@v2
